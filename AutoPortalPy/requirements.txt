@@ -1,0 +1,13 @@
+# AutoPortal React 版运行依赖
+pywebview==6.2.1        # 窗口 + WebView2（Windows 上会用到 pythonnet）
+pythonnet==3.2.1
+clr_loader==0.3.1
+bottle==0.13.4          # pywebview 的内置 http 服务用到
+uiautomation==2.0.29    # 窗口找控件填表
+pillow>=10.0            # 截图 / 图标处理
+
+# 打包（只有自己打 exe 时才需要）
+# pyinstaller==6.22.3
+
+# 旧版 tkinter 界面才需要，React 版不用
+# customtkinter==5.2.2

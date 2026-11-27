@@ -1,0 +1,50 @@
+{
+  "name": "autoportal",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "accent",
+      "value": "#7C5CFF",
+      "source": "dial"
+    },
+    {
+      "thing": "neutral",
+      "value": "#64748B",
+      "source": "dial"
+    },
+    {
+      "thing": "vibrancy",
+      "value": "62",
+      "source": "dial"
+    },
+    {
+      "thing": "corners",
+      "value": "large",
+      "source": "dial"
+    },
+    {
+      "thing": "spacing",
+      "value": "compact",
+      "source": "dial"
+    },
+    {
+      "thing": "surfaces",
+      "value": "raised",
+      "source": "dial"
+    },
+    {
+      "thing": "type",
+      "value": "compact",
+      "source": "dial"
+    },
+    {
+      "thing": "background-color",
+      "value": "light-dark(#FFFFFF, #0E1626)",
+      "source": "property",
+      "on": "app-shell-header"
+    }
+  ],
+  "lifted": [],
+  "palette": "14ce8f2e57f62c40c4357cf085d4d1f8bade585263363a37c3148bf69bbc6ead"
+}

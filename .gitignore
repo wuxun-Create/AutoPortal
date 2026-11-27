@@ -1,0 +1,53 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+.venv-*/
+venv/
+env/
+build/
+dist/
+*.spec
+release/
+release-single/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---------- Node ----------
+node_modules/
+.vite/
+.vite-cache/
+node_modules/.cache/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# ---------- 运行期数据（含账号与加密密码，千万别提交）----------
+data/
+logs/
+secret.dat
+settings.json
+templates.json
+last-result.json
+last-error.txt
+*.log
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 临时调试产物 ----------
+*.tmp
+*.bak
+AutoPortal.exe.bak-*
+.alma-snapshots

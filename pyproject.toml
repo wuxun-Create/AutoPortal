@@ -1,0 +1,73 @@
+[project]
+name = "autoportal"
+version = "2.4.0"
+description = "AutoPortal · 校园网自动认证工具（查找认证页、填写账号密码、提交认证）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "离心田", email = "3364354579@qq.com" }]
+keywords = ["campus-network", "auto-login", "captive-portal", "pywebview", "uiautomation"]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+exclude = [
+    ".git",
+    ".ruff_cache",
+    ".alma-snapshots",
+    "build",
+    "dist",
+    "release",
+    "node_modules",
+    "__pycache__",
+    "AutoPortal_React/src",
+    "AutoPortal_React/public",
+    "AutoPortal_React/themes",
+    "AutoPortal_React/docs",
+    "AutoPortalPy/assets",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "W",    # pycodestyle warnings
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "G",    # flake8-logging-format
+    "PERF", # perflint
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    # -- 排版 / 字体相关 --------------------------------------------------
+    "E501",    # line-too-long：长行交给 formatter 与人工，不作为检查门槛
+    "RUF001",  # ambiguous-unicode-character-string：中文全角标点是正常文案
+    "RUF002",  # ambiguous-unicode-character-docstring
+    "RUF003",  # ambiguous-unicode-character-comment
+    # -- 刻意保留的防御性写法 ---------------------------------------------
+    "BLE001",  # blind-except：UI 自动化必须吞掉任意异常（窗口/控件随时可能消失）
+    "S110",    # try-except-pass：同上，静默失败是刻意设计
+    "S112",    # try-except-continue：同上
+    "SIM105",  # 建议改成 contextlib.suppress()：同上，不改动这些 try/except
+    "PERF203", # try-except-in-loop：重试循环里就是要逐个捕获，不能提到循环外
+    "PERF401", # manual-list-comprehension：改成推导式只降低可读性，收益可忽略
+    # -- 日志格式化 -------------------------------------------------------
+    "G001",    # logging-string-format：改成 %-惰性参数会改变消息内容（含 % 时会出错）
+    "G003",    # logging-string-concat：同上
+    "G004",    # logging-f-string：同上，f-string 是当前统一的写法
+    # -- 其他 -------------------------------------------------------------
+    "B008",    # function-call-in-default-argument：依赖默认参数构造对象的既有写法
+    "RUF100",  # unused-noqa：代码里保留了 # noqa 作为"这里是刻意的"标记，
+               # 而它们引用的规则族（BLE/S/A/ANN…）本项目并未启用，故不做报错
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["autoportal", "apjs", "webview"]

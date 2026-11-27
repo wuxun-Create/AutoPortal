@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python · lint + compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff
+        run: pip install "ruff>=0.9"
+
+      - name: Lint
+        run: |
+          ruff check \
+            AutoPortalPy \
+            AutoPortal_React/main_react.py \
+            AutoPortal_React/build_react.py \
+            AutoPortal_React/apjs
+
+      - name: Byte-compile (syntax check)
+        run: |
+          python -m compileall -q \
+            AutoPortalPy \
+            AutoPortal_React/apjs \
+            AutoPortal_React/main_react.py \
+            AutoPortal_React/build_react.py
+
+  web:
+    name: Web · install + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AutoPortal_React
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: AutoPortal_React/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
